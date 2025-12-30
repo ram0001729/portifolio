@@ -1,0 +1,130 @@
+ /* Floating AI Button */
+#ai-float-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: #2563eb;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(37,99,235,0.6);
+  animation: float 3s ease-in-out infinite;
+  z-index: 9999;
+}
+.hidden {
+  display: none !important;
+}
+
+
+/* Chatbot Container */
+#chatbot {
+  position: fixed;
+  bottom: 90px;
+  right: 22px;
+  width: 340px;
+  height: 460px;
+  background: #020617;
+  border: 1px solid #26a52a;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  z-index: 9999;
+}
+
+/* Hide */
+.hidden {
+  display: none;
+}
+
+/* Header */
+.chat-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid #1e293b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Messages */
+.chat-messages {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+/* Bubbles */
+.bot-msg, .user-msg {
+  max-width: 80%;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bot-msg, .user-msg {
+  animation: fadeIn 0.2s ease;
+}
+
+.bot-msg {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 14px 14px 4px 14px;
+
+}
+.bot-msg,
+.user-msg {
+  margin-bottom: 10px;
+}
+
+.user-msg {
+  max-width: 50%;
+  align-self: flex-end;
+  margin-left: auto;
+  background: #2563eb;
+  color: white;
+  border-radius: 14px 14px 4px 14px;
+  padding: 10px 14px;
+}
+
+/* Input */
+.chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #1e293b;
+}
+
+.chat-input input {
+  flex: 1;
+  background: #020617;
+  border: 1px solid #1e293b;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.chat-input button {
+  margin-left: 8px;
+  background: #2563eb;
+  border: none;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Float animation */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
