@@ -7,17 +7,15 @@
   height: 56px;
   border-radius: 50%;
   border: none;
-  background: #2563eb;
+  background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
   color: white;
   font-size: 26px;
   cursor: pointer;
-  box-shadow: 0 10px 30px rgba(37,99,235,0.6);
-  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 12px 34px rgba(29,78,216,0.5);
+  animation: chatbotFloat 3s ease-in-out infinite;
   z-index: 9999;
 }
-.hidden {
-  display: none !important;
-}
+
 
 
 /* Chatbot Container */
@@ -27,8 +25,8 @@
   right: 22px;
   width: 340px;
   height: 460px;
-  background: #020617;
-  border: 1px solid #26a52a;
+  background: #0b1321;
+  border: 1px solid rgba(157, 185, 230, 0.25);
   border-radius: 18px;
   display: flex;
   flex-direction: column;
@@ -41,13 +39,33 @@
   display: none;
 }
 
+#chatbot.hidden {
+  display: none;
+}
+
 /* Header */
 .chat-header {
   padding: 14px 16px;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid rgba(157, 185, 230, 0.18);
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+#chat-close-btn {
+  border: none;
+  background: transparent;
+  color: #c7d5ea;
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#chat-close-btn:hover {
+  background: rgba(157, 185, 230, 0.18);
+  color: #ffffff;
 }
 
 /* Messages */
@@ -76,8 +94,8 @@
 }
 
 .bot-msg {
-  background: #020617;
-  border: 1px solid #1e293b;
+  background: #101b2c;
+  border: 1px solid rgba(157, 185, 230, 0.2);
   border-radius: 14px 14px 4px 14px;
 
 }
@@ -90,7 +108,7 @@
   max-width: 50%;
   align-self: flex-end;
   margin-left: auto;
-  background: #2563eb;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
   color: white;
   border-radius: 14px 14px 4px 14px;
   padding: 10px 14px;
@@ -100,13 +118,13 @@
 .chat-input {
   display: flex;
   padding: 10px;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid rgba(157, 185, 230, 0.18);
 }
 
 .chat-input input {
   flex: 1;
-  background: #020617;
-  border: 1px solid #1e293b;
+  background: #091224;
+  border: 1px solid rgba(157, 185, 230, 0.22);
   color: white;
   padding: 10px;
   border-radius: 10px;
@@ -114,7 +132,7 @@
 
 .chat-input button {
   margin-left: 8px;
-  background: #2563eb;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
   border: none;
   color: white;
   padding: 10px 14px;
@@ -123,7 +141,7 @@
 }
 
 /* Float animation */
-@keyframes float {
+@keyframes chatbotFloat {
   0% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
   100% { transform: translateY(0); }

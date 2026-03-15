@@ -2,9 +2,15 @@ console.log("JS loaded");
  /* =========================
    CREATE GRID CELLS
 ========================= */
- const grid = document.querySelector(".cell-grid");
+const grid = document.querySelector(".cell-grid");
+let cells = [];
+let pointerX = 0;
+let pointerY = 0;
+let glowFrameQueued = false;
 
 function buildGrid() {
+  if (!grid) return;
+
   grid.innerHTML = "";
 
   const CELL_SIZE = 64;
@@ -29,6 +35,8 @@ function buildGrid() {
     cell.className = "cell";
     grid.appendChild(cell);
   }
+
+  cells = Array.from(grid.querySelectorAll(".cell"));
 }
 
 buildGrid();
@@ -39,15 +47,21 @@ window.addEventListener("resize", buildGrid);
    CURSOR PROXIMITY GLOW
 ========================= */
 document.addEventListener("mousemove", (e) => {
-      const cells = document.querySelectorAll(".cell");
+  pointerX = e.clientX;
+  pointerY = e.clientY;
+
+  if (glowFrameQueued) return;
+  glowFrameQueued = true;
+
+  requestAnimationFrame(() => {
   cells.forEach(cell => {
     const rect = cell.getBoundingClientRect();
 
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
 
-    const dx = cx - e.clientX;
-    const dy = cy - e.clientY;
+    const dx = cx - pointerX;
+    const dy = cy - pointerY;
     const distance = Math.sqrt(dx * dx + dy * dy);
 
     // Radius controls glow spread
@@ -56,6 +70,9 @@ document.addEventListener("mousemove", (e) => {
     } else {
       cell.classList.remove("active");
     }
+  });
+
+  glowFrameQueued = false;
   });
 });
 // contact form
@@ -69,19 +86,49 @@ if (contactButtons.length && contactSheet && closeBtn) {
     btn.addEventListener("click", e => {
       e.preventDefault();
       contactSheet.classList.add("active");
+      document.body.style.overflow = "hidden";
     });
   });
 
   function closeContact() {
     contactSheet.classList.remove("active");
+    document.body.style.overflow = "";
   }
 
   closeBtn.addEventListener("click", closeContact);
 
-  contactSheet.addEventListener("click", e => {
-    if (e.target === contactSheet) closeContact();
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeContact();
   });
 
 } else {
   console.error("Contact modal elements not found");
+}
+
+// certifications accordion
+document.querySelectorAll(".cert-header").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const item = btn.closest(".cert-item");
+    if (!item) return;
+    item.classList.toggle("active");
+  });
+});
+
+// theme toggle with persistence
+const themeToggle = document.querySelector(".icon-btn");
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "light") {
+  document.body.classList.add("light");
+}
+
+if (themeToggle) {
+  themeToggle.textContent = document.body.classList.contains("light") ? "☾" : "☼";
+
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+    const isLight = document.body.classList.contains("light");
+    localStorage.setItem("theme", isLight ? "light" : "dark");
+    themeToggle.textContent = isLight ? "☾" : "☼";
+  });
 }
