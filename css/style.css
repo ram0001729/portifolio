@@ -22,7 +22,7 @@ html, body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 body {
@@ -36,7 +36,7 @@ body {
 }
 
 h1, h2, h3, .brand {
-  font-family: "Sora", sans-serif;
+  font-family: "Outfit", sans-serif;
 }
 
 /* =========================
