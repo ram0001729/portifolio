@@ -1490,6 +1490,26 @@ body .send-btn {
   color: #143D26;
 }
 
+body .primary-btn {
+  background: #FFD20A;
+  border: 1px solid #FFD20A;
+}
+
+body .primary-btn:hover {
+  background: #FFE66D;
+  border-color: #FFE66D;
+}
+
+body .secondary-btn {
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 61, 38, 0.16);
+}
+
+body .secondary-btn:hover {
+  background: #F7FBF8;
+  border-color: rgba(20, 61, 38, 0.28);
+}
+
 body.light .glass-header {
   background: linear-gradient(
     135deg,
