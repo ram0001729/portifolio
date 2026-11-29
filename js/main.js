@@ -87,12 +87,14 @@ if (contactButtons.length && contactSheet && closeBtn) {
       e.preventDefault();
       contactSheet.classList.add("active");
       document.body.style.overflow = "hidden";
+      setActiveNav("contact");
     });
   });
 
   function closeContact() {
     contactSheet.classList.remove("active");
     document.body.style.overflow = "";
+    updateActiveSection();
   }
 
   closeBtn.addEventListener("click", closeContact);
@@ -104,6 +106,57 @@ if (contactButtons.length && contactSheet && closeBtn) {
 } else {
   console.error("Contact modal elements not found");
 }
+
+const navLinks = document.querySelectorAll(".nav-links a");
+
+function setActiveNav(sectionName) {
+  navLinks.forEach((link) => {
+    const linkText = link.textContent.trim().toLowerCase();
+    const isActive =
+      (sectionName === "work" && linkText === "work") ||
+      (sectionName === "skills" && linkText === "skills") ||
+      (sectionName === "experience" && linkText === "experience") ||
+      (sectionName === "contact" && linkText === "contact");
+
+    link.classList.toggle("active", isActive);
+  });
+}
+
+function updateActiveSection() {
+  if (contactSheet && contactSheet.classList.contains("active")) {
+    setActiveNav("contact");
+    return;
+  }
+
+  const scrollPosition = window.scrollY + 180;
+  const sectionMap = [
+    { name: "skills", element: document.getElementById("skills") },
+    { name: "work", element: document.getElementById("projects") },
+    { name: "experience", element: document.getElementById("experience") },
+  ];
+
+  let activeSection = "";
+  sectionMap.forEach(({ name, element }) => {
+    if (element && element.offsetTop <= scrollPosition) {
+      activeSection = name;
+    }
+  });
+
+  setActiveNav(activeSection);
+}
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    const linkText = link.textContent.trim().toLowerCase();
+    if (linkText === "work") setActiveNav("work");
+    if (linkText === "skills") setActiveNav("skills");
+    if (linkText === "experience") setActiveNav("experience");
+  });
+});
+
+window.addEventListener("scroll", updateActiveSection, { passive: true });
+window.addEventListener("resize", updateActiveSection);
+updateActiveSection();
 
 // certifications accordion
 document.querySelectorAll(".cert-header").forEach((btn) => {
