@@ -1225,9 +1225,9 @@ body.light .highlight {
 }
 
 body.light .project-btn {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(42, 75, 115, 0.25);
-  color: #111827;
+  background: #FFD20A;
+  border: none;
+  color: #143D26;
 }
 
 body.light .field input,
