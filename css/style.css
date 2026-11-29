@@ -84,8 +84,7 @@ h1, h2, h3, .brand {
   transform: translateX(-50%);
   z-index: 10;
 
-  width: calc(100% - 32px);
-  max-width: 1240px;
+  width: min(80%, 1100px);
 
   background: linear-gradient(
     135deg,
@@ -113,8 +112,8 @@ h1, h2, h3, .brand {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 84px;
-  padding: 10px 28px;
+  min-height: 68px;
+  padding: 8px 28px;
 }
 
 .brand {
@@ -188,7 +187,7 @@ h1, h2, h3, .brand {
 .cta-btn {
   font-family: "Outfit", sans-serif;
   min-width: 150px;
-  padding: 16px 30px;
+  padding: 12px 26px;
   border-radius: 999px;
   border: none;
   text-decoration: none;
@@ -211,8 +210,9 @@ h1, h2, h3, .brand {
 
 @media (max-width: 768px) {
   .hero-inner {
-    margin-left: 0;
-    max-width: 100%;
+    width: calc(100% - 24px);
+    max-width: none;
+    margin: 0 auto;
   }
 }
 
@@ -227,7 +227,8 @@ h1, h2, h3, .brand {
   background: linear-gradient(180deg, rgba(157, 185, 230, 0.08), rgba(157, 185, 230, 0.02));
   padding: 32px 40px;
   border-radius: 20px;
-  margin-left: 96px;
+  width: min(80%, 1100px);
+  margin: 0 auto;
   animation: float 6s ease-in-out infinite;
 }
 
