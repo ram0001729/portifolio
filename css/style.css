@@ -63,8 +63,8 @@ h1, h2, h3, .brand {
 }
 .cell.active {
   box-shadow:
-    inset 0 0 24px rgba(var(--green), 0.5),
-    0 0 40px rgba(var(--green), 0.45);
+    inset 0 0 20px rgba(255, 190, 110, 0.34),
+    0 0 30px rgba(255, 174, 92, 0.30);
 }
 
 /* =========================
@@ -217,7 +217,7 @@ h1, h2, h3, .brand {
 }
 
 .hero {
-  padding-top: 96px;  /* header height + breathing space */
+  padding-top: 132px;
   padding-bottom: 19px;
   
 }
@@ -326,7 +326,7 @@ h1, h2, h3, .brand {
   }
 
   .hero {
-    padding-top: 96px;
+    padding-top: 132px;
     text-align: center;
   }
 
@@ -1084,7 +1084,7 @@ html {
 /* CONTENT */
 .experience-content {
   background: rgba(238, 250, 242, 0.88);
-  border-radius: 18px;
+  border-radius: 28px;
   border: 1px solid rgba(20, 61, 38, 0.16);
   padding: 26px 30px;
   width: 100%;
